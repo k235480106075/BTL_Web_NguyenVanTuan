@@ -1,0 +1,75 @@
+version: "3.8"
+
+services:
+  nginx:
+    image: nginx:stable-alpine
+    container_name: tuan_nginx
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./web1:/usr/share/nginx/html/web1:ro
+      - ./web2:/usr/share/nginx/html/web2:ro
+    depends_on:
+      - nodered
+    networks:
+      - btl_network
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: tuan_nodered
+    restart: unless-stopped
+    ports:
+      - "1880:1880"
+    volumes:
+      - nodered_data:/data
+    networks:
+      - btl_network
+
+  mariadb:
+    image: mariadb:11
+    container_name: tuan_mariadb
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - btl_network
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: tuan_phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mariadb
+      PMA_USER: root
+      PMA_PASSWORD: ${DB_ROOT_PASSWORD}
+    ports:
+      - "8081:80"
+    depends_on:
+      - mariadb
+    networks:
+      - btl_network
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: tuan_cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      - nginx
+    networks:
+      - btl_network
+
+volumes:
+  nodered_data:
+  mariadb_data:
+
+networks:
+  btl_network:
+    driver: bridge

@@ -1,0 +1,49 @@
+[
+    {
+        "id": "tab_btl_tuan",
+        "type": "tab",
+        "label": "BTL_API_NguyenVanTuan",
+        "disabled": false,
+        "info": "API /api/tacke - BTL Web - Nguyen Van Tuan - K235480106075"
+    },
+    {
+        "id": "httpin_tacke",
+        "type": "http in",
+        "z": "tab_btl_tuan",
+        "name": "GET /api/tacke",
+        "url": "/api/tacke",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 170,
+        "y": 160,
+        "wires": [["func_xuly"]]
+    },
+    {
+        "id": "func_xuly",
+        "type": "function",
+        "z": "tab_btl_tuan",
+        "name": "Xu ly du lieu (sap xep + tinh tong)",
+        "func": "// Du lieu goc (co the thay bang truy van MariaDB sau nay)\nconst dssv = [\n    { name: \"Cốp\", money: 123 },\n    { name: \"David\", money: 456 },\n    { name: \"Minh\", money: 789 },\n    { name: \"Lan\", money: 234 }\n];\n\n// Thuat toan xu ly du lieu tu thiet ke:\n// 1. Sap xep giam dan theo money\n// 2. Tinh tong money cua tat ca\nconst sorted = [...dssv].sort((a, b) => b.money - a.money);\nconst total = sorted.reduce((sum, item) => sum + item.money, 0);\n\nmsg.payload = {\n    ok: 1,\n    msg: \"thành công\",\n    total: total,\n    dssv: sorted\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 160,
+        "wires": [["resp_tacke"]]
+    },
+    {
+        "id": "resp_tacke",
+        "type": "http response",
+        "z": "tab_btl_tuan",
+        "name": "Tra ve JSON",
+        "statusCode": "",
+        "headers": { "content-type": "application/json" },
+        "x": 660,
+        "y": 160,
+        "wires": []
+    }
+]

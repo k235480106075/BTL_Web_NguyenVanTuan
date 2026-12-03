@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bài tập lớn Lập trình Web - Hạ tầng máy chủ và triển khai đa tên miền">
+<title>Website 01 | Hạ tầng máy chủ - Nguyễn Văn Tuân</title>
+<style>
+:root {
+  --bg: #08111f;
+  --panel: #111e30;
+  --panel2: #16263b;
+  --text: #e7eef8;
+  --muted: #91a4bc;
+  --blue: #38bdf8;
+  --border: #263950;
+  --green: #34d399;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 15% 10%, #12365a 0, transparent 32%),
+    radial-gradient(circle at 90% 85%, #123b43 0, transparent 28%),
+    var(--bg);
+}
+.container {
+  width: min(1000px, calc(100% - 36px));
+  margin: auto;
+  padding: 42px 0;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 34px;
+}
+.brand {
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+.brand span { color: var(--blue); }
+.tag {
+  border: 1px solid #25617c;
+  color: #7dd3fc;
+  background: #0c2639;
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-size: 13px;
+}
+.hero {
+  padding: 42px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: linear-gradient(135deg, #14263c, #101b2c);
+  box-shadow: 0 20px 60px #0005;
+}
+.eyebrow {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 43px);
+  line-height: 1.2;
+  margin: 15px 0;
+}
+.lead {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 720px;
+}
+.section-title {
+  font-size: 19px;
+  margin: 32px 0 16px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+}
+.panel h3 {
+  margin: 0 0 10px;
+  color: var(--blue);
+  font-size: 16px;
+}
+.panel p {
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 14px;
+  margin: 0;
+}
+.profile {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 28px;
+}
+.profile div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+}
+.profile span:first-child { color: var(--muted); }
+.profile strong { text-align: right; }
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--green);
+  font-size: 14px;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--green);
+}
+.architecture {
+  color: #c6d6e8;
+  background: #0a1727;
+  border: 1px dashed #35516d;
+  padding: 20px;
+  border-radius: 14px;
+  text-align: center;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+.architecture strong { color: var(--blue); }
+.footer {
+  text-align: center;
+  color: #71869f;
+  font-size: 13px;
+  margin-top: 30px;
+  line-height: 1.8;
+}
+@media(max-width:700px) {
+  .grid { grid-template-columns: 1fr; }
+  .profile { grid-template-columns: 1fr; }
+  .hero { padding: 26px 20px; }
+  .topbar { align-items: flex-start; flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<main class="container">
+  <header class="topbar">
+    <div class="brand">WEB<span>INFRA</span> / TNUT</div>
+    <div class="tag">BÀI TẬP LỚN · WEBSITE 01</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Bài tập 1 · Multi-domain Hosting</div>
+    <h1>Hạ tầng máy chủ &amp;<br>Triển khai đa tên miền</h1>
+    <p class="lead">
+      Xây dựng môi trường máy chủ web sử dụng Docker Compose,
+      triển khai Nginx Virtual Host và công bố dịch vụ ra Internet
+      thông qua Cloudflare Tunnel.
+    </p>
+    <div class="status"><span class="dot"></span> Giao diện Website 01</div>
+  </section>
+
+  <h2 class="section-title">Thông tin sinh viên thực hiện</h2>
+  <section class="panel profile">
+    <div><span>Họ và tên</span><strong>Nguyễn Văn Tuân</strong></div>
+    <div><span>Mã sinh viên</span><strong>K235480106075</strong></div>
+    <div><span>Lớp</span><strong>K59KMT</strong></div>
+    <div><span>Học phần</span><strong>Lập trình Web</strong></div>
+  </section>
+
+  <h2 class="section-title">Các thành phần hạ tầng</h2>
+  <section class="grid">
+    <article class="panel">
+      <h3>Docker Compose</h3>
+      <p>Điều phối và khởi chạy đồng thời các dịch vụ trong hệ thống bằng cấu hình tập trung.</p>
+    </article>
+    <article class="panel">
+      <h3>Nginx Web Server</h3>
+      <p>Tiếp nhận yêu cầu HTTP, phân tách website theo Virtual Host và định tuyến đến dịch vụ phù hợp.</p>
+    </article>
+    <article class="panel">
+      <h3>Cloudflare Tunnel</h3>
+      <p>Tạo kết nối công khai từ Internet đến máy chủ cục bộ mà không cần mở cổng trực tiếp trên router.</p>
+    </article>
+  </section>
+
+  <h2 class="section-title">Mô hình triển khai</h2>
+  <section class="architecture">
+    CLIENT / TRÌNH DUYỆT<br>
+    ↓<br>
+    <strong>CLOUDFLARE TUNNEL</strong><br>
+    ↓<br>
+    <strong>NGINX – VIRTUAL HOST</strong><br>
+    ↓<br>
+    WEBSITE 01 &nbsp; | &nbsp; WEBSITE 02
+  </section>
+
+  <h2 class="section-title">Thông tin máy chủ</h2>
+  <section class="panel">
+    <div class="profile">
+      <div><span>Web Server</span><strong>Nginx 1.30.8</strong></div>
+      <div><span>Container</span><strong>Docker</strong></div>
+      <div><span>Virtual Host</span><strong>web1.nguyentuan211.id.vn</strong></div>
+      <div><span>Phương thức công bố</span><strong>Cloudflare Tunnel</strong></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    BÀI TẬP LỚN – HỌC PHẦN LẬP TRÌNH WEB<br>
+    Sinh viên thực hiện: Nguyễn Văn Tuân · K235480106075
+  </footer>
+</main>
+</body>
+</html>
