@@ -416,13 +416,23 @@ loadData();
 ![Frontend hiển thị API]<img width="799" height="424" alt="image" src="https://github.com/user-attachments/assets/037463a6-41ca-46b0-907a-dd8d2115a8a9" />
 
 ### 2.4. Tổng kết và bài học kinh nghiệm (Bài tập 2)
-<!-- Nêu các lỗi kỹ thuật đã gặp (vd: lỗi CORS, lỗi proxy_pass sai port, lỗi JSON parse...),
-cách khắc phục, và kiến thức rút ra -->
-...
+Trong bài tập này, em đã xây dựng thành công API bằng Node-RED, sử dụng Nginx Reverse Proxy để định tuyến yêu cầu và tích hợp JavaScript Fetch API để lấy dữ liệu JSON, sau đó hiển thị lên giao diện Website 02.
+
+Một số vấn đề gặp phải trong quá trình thực hiện:
+
+Cấu hình Node-RED: Cần kết nối đúng thứ tự các node HTTP In, Function và HTTP Response để tiếp nhận yêu cầu, xử lý dữ liệu và trả kết quả.
+
+Định tuyến Reverse Proxy: Cần cấu hình đúng địa chỉ dịch vụ Node-RED và đường dẫn /api/tacke trong Nginx để tránh lỗi không tìm thấy API.
+
+Xử lý dữ liệu JSON: Cần kiểm tra trạng thái HTTP, định dạng dữ liệu trả về và xử lý trường hợp API không phản hồi hoặc dữ liệu không hợp lệ.
+
+Tích hợp Fetch API: Sử dụng fetch() để gửi yêu cầu GET đến API, nhận dữ liệu JSON và cập nhật nội dung bảng trên giao diện mà không cần tải lại trang.
+
+Kiến thức rút ra:
+
+Qua bài tập, em hiểu được quy trình xây dựng một API cơ bản bằng Node-RED, cách sử dụng Function để xử lý và sắp xếp dữ liệu, tính tổng các giá trị trong danh sách. Bên cạnh đó, em nắm được cách cấu hình Nginx Reverse Proxy và sử dụng JavaScript Fetch API để kết nối giữa Frontend và Backend.
+
+Bài tập giúp em củng cố kiến thức về kiến trúc Client – Server, giao tiếp HTTP, định dạng JSON và quy trình tích hợp dịch vụ API vào một website thực tế.
 
 ---
 
-## Ghi chú nộp bài
-- Mã nguồn đầy đủ được lưu trữ công khai tại: `<[https://github.com/k235480106075/BTL_Web_NguyenVanTuan](https://github.com/k235480106075/BTL_Web_NguyenVanTuan)>`
-- Toàn bộ ảnh minh chứng nằm trong thư mục [`images/`](<img width="480" height="378" alt="image" src="https://github.com/user-attachments/assets/64a0cf39-13e3-496e-bee3-d4946142d26c" />
-)
