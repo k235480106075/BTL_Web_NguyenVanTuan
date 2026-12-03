@@ -151,16 +151,22 @@ server {
 
 ```
 ``` nginx
- (web2.conf)
-server {
+(nội dung web2.conf)
+ server {
     listen 80;
-    server_name web1.nguyentuan211.id.vn;
+    server_name web2.nguyentuan211.id.vn;
 
-    root /usr/share/nginx/html/web1;
+    root /usr/share/nginx/html/web2;
     index index.html;
 
     location / {
         try_files $uri $uri/ =404;
+    }
+
+    location /api/ {
+        proxy_pass http://nodered:1880/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
     }
 }
 
@@ -265,12 +271,30 @@ Thuật toán xử lý dữ liệu tự thiết kế: **sắp xếp danh sách g
 Đoạn cấu hình `location /api/` trong [`nginx/conf.d/web2.conf`](./nginx/conf.d/web2.conf):
 
 ```nginx
-location /api/ {
-    proxy_pass http://nodered:1880/api/;
-    proxy_http_version 1.1;
-    proxy_set_header Host $host;
-    ...
+server {
+    listen 80;
+    server_name web2.nguyentuan211.id.vn;
+
+    root /usr/share/nginx/html/web2;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    # Định tuyến API qua Reverse Proxy tới Node-RED (tránh CORS / Mixed Content)
+    location /api/ {
+        proxy_pass http://nodered:1880/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        add_header Access-Control-Allow-Origin *;
+    }
 }
+
 ```
 
 ### 2.3. Tích hợp Frontend (fetch API + hiển thị kết quả)
